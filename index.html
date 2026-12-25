@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuangBelajarSMP – Portal Edukasi Materi Pelajaran dan Tips Belajar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        teal: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        },
+                        amber: {
+                            50: '#fffbeb',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar & smooth transitions */
+        html { scroll-behavior: smooth; }
+        .tab-active {
+            color: #2563eb;
+            background-color: #eff6ff;
+            font-weight: 600;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">RuangBelajar<span class="text-blue-600">SMP</span></span>
+                        <span class="block text-[10px] font-medium text-slate-500 -mt-1">Portal Edukasi Mandiri</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+                    <button onclick="switchTab('home')" data-tab="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Beranda</button>
+                    <button onclick="switchTab('materi')" data-tab="materi" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Materi Belajar</button>
+                    <button onclick="switchTab('artikel')" data-tab="artikel" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Artikel & Tips</button>
+                    <button onclick="switchTab('latihan')" data-tab="latihan" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Latihan Soal</button>
+                    <button onclick="switchTab('profil')" data-tab="profil" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Profil</button>
+                    <button onclick="switchTab('kontak')" data-tab="kontak" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-colors">Kontak</button>
+                </nav>
+
+                <!-- Search Trigger & Mobile Menu Button -->
+                <div class="flex items-center gap-2">
+                    <button onclick="focusGlobalSearch()" class="p-2.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-colors" title="Cari materi atau artikel">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 text-slate-600 hover:bg-slate-100 rounded-xl transition-colors" aria-label="Menu">
+                        <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="home" class="w-4 h-4"></i> Beranda
+            </button>
+            <button onclick="switchTab('materi'); toggleMobileMenu()" data-tab="materi" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="library" class="w-4 h-4"></i> Materi Belajar
+            </button>
+            <button onclick="switchTab('artikel'); toggleMobileMenu()" data-tab="artikel" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="newspaper" class="w-4 h-4"></i> Artikel & Tips Belajar
+            </button>
+            <button onclick="switchTab('latihan'); toggleMobileMenu()" data-tab="latihan" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="file-check-2" class="w-4 h-4"></i> Latihan Soal
+            </button>
+            <button onclick="switchTab('profil'); toggleMobileMenu()" data-tab="profil" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="user-check" class="w-4 h-4"></i> Profil / Tentang Kami
+            </button>
+            <button onclick="switchTab('kontak'); toggleMobileMenu()" data-tab="kontak" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-blue-50 flex items-center gap-3">
+                <i data-lucide="mail" class="w-4 h-4"></i> Kontak
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-grow">
+
+        <!-- ================= VIEW 1: BERANDA (HOME) ================= -->
+        <section id="view-home" class="view-section fade-in">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-blue-600 via-blue-700 to-teal-600 text-white relative overflow-hidden">
+                <!-- Decorative background shapes -->
+                <div class="absolute inset-0 opacity-10">
+                    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                    </svg>
+                </div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-7 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-amber-300 text-xs font-semibold mb-6 border border-white/20">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Gratis untuk Pelajar SMP Kelas VII – IX
+                            </div>
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight mb-5">
+                                Belajar Mandiri Lebih <span class="text-amber-300">Mudah, Seru & Terarah</span> Kapan Saja
+                            </h1>
+                            <p class="text-blue-100 text-base sm:text-lg mb-8 max-w-2xl mx-auto lg:mx-0">
+                                RuangBelajarSMP menyajikan ringkasan materi pelajaran, artikel tips belajar efektif, dan latihan soal lengkap dengan pembahasan untuk membantumu meraih prestasi terbaik.
+                            </p>
+
+                            <!-- Global Search Bar -->
+                            <div class="max-w-xl mx-auto lg:mx-0 mb-8">
+                                <form onsubmit="handleGlobalSearch(event)" class="relative flex items-center bg-white rounded-2xl p-1.5 shadow-xl">
+                                    <i data-lucide="search" class="w-5 h-5 text-slate-400 ml-3 shrink-0"></i>
+                                    <input type="text" id="global-search-input" placeholder="Cari materi (misal: Aljabar, Teks Deskripsi, Fotosintesis)..." class="w-full px-3 py-2.5 text-slate-800 text-sm focus:outline-none bg-transparent">
+                                    <button type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl transition-colors shrink-0">
+                                        Cari
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- CTA Buttons -->
+                            <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+                                <button onclick="switchTab('materi')" class="px-6 py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+                                    <i data-lucide="book-open" class="w-5 h-5"></i> Mulai Belajar
+                                </button>
+                                <button onclick="switchTab('latihan')" class="px-6 py-3.5 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold rounded-xl backdrop-blur-sm transition-all flex items-center gap-2">
+                                    <i data-lucide="download" class="w-5 h-5"></i> Unduh Latihan Soal
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Illustration Card -->
+                        <div class="hidden lg:flex lg:col-span-5 justify-center">
+                            <div class="relative w-full max-w-sm">
+                                <div class="absolute -inset-4 bg-gradient-to-tr from-amber-400 to-teal-300 rounded-3xl blur-2xl opacity-30"></div>
+                                <div class="relative bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-3xl shadow-2xl space-y-4">
+                                    <div class="flex items-center gap-4 bg-white rounded-2xl p-4 text-slate-800 shadow-sm">
+                                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-sm">Matematika</h3>
+                                            <p class="text-xs text-slate-500">Aljabar, Geometri & Peluang</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 bg-white rounded-2xl p-4 text-slate-800 shadow-sm translate-x-4">
+                                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-sm">Ilmu Pengetahuan Alam</h3>
+                                            <p class="text-xs text-slate-500">Biologi, Fisika & Kimia Dasar</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-4 bg-white rounded-2xl p-4 text-slate-800 shadow-sm">
+                                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="languages" class="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-sm">Bahasa Indonesia & Inggris</h3>
+                                            <p class="text-xs text-slate-500">Teks, Grammar & Reading</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Mata Pelajaran Utama Shortcuts -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="openMateriWithCategory('Matematika')" class="card-hover bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left flex flex-col gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                            <i data-lucide="calculator" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900">Matematika</h3>
+                            <p class="text-xs text-slate-500 mt-1">Rumus praktis & contoh soal</p>
+                        </div>
+                    </button>
+                    <button onclick="openMateriWithCategory('Bahasa Indonesia')" class="card-hover bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left flex flex-col gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <i data-lucide="book-a" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900">Bahasa Indonesia</h3>
+                            <p class="text-xs text-slate-500 mt-1">Teks, puisi & ejaan baku</p>
+                        </div>
+                    </button>
+                    <button onclick="openMateriWithCategory('Bahasa Inggris')" class="card-hover bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left flex flex-col gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900">Bahasa Inggris</h3>
+                            <p class="text-xs text-slate-500 mt-1">Tenses, vocabulary & teks</p>
+                        </div>
+                    </button>
+                    <button onclick="openMateriWithCategory('IPA')" class="card-hover bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-left flex flex-col gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center">
+                            <i data-lucide="microscope" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-slate-900">IPA</h3>
+                            <p class="text-xs text-slate-500 mt-1">Fisika, Biologi & eksperimen</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar Post Terbaru & Sidebar Kategori/Tag -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Main Column: Latest Posts -->
+                    <div class="lg:col-span-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <div>
+                                <h2 class="font-display font-bold text-2xl text-slate-900">Daftar Post Terbaru</h2>
+                                <p class="text-sm text-slate-500">Materi pelajaran pilihan & artikel tips belajar terbaru</p>
+                            </div>
+                            <button onclick="switchTab('artikel')" class="text-sm font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1">
+                                Lihat semua <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="home-latest-posts" class="grid sm:grid-cols-2 gap-5">
+                            <!-- Rendered dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Sidebar: Categories & Popular Tags -->
+                    <aside class="lg:col-span-4 space-y-6">
+                        <!-- Pengelola Card Mini -->
+                        <div class="bg-gradient-to-br from-blue-50 to-teal-50 p-6 rounded-2xl border border-blue-100">
+                            <div class="flex items-center gap-3.5 mb-3">
+                                <div class="w-12 h-12 rounded-full bg-blue-600 text-white font-display font-bold text-lg flex items-center justify-center shadow-sm">
+                                    MV
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Muhammad Vito Saputra</h3>
+                                    <p class="text-xs text-slate-600">Teknik Sipil / R1 • 2511102443155</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                                Pengelola RuangBelajarSMP. Berkomitmen menghadirkan akses belajar gratis, rapi, dan mudah dipahami untuk pelajar SMP Indonesia.
+                            </p>
+                            <button onclick="switchTab('profil')" class="w-full py-2 bg-white hover:bg-blue-600 hover:text-white text-blue-600 border border-blue-200 rounded-xl text-xs font-semibold transition-colors">
+                                Lihat Profil Lengkap
+                            </button>
+                        </div>
+
+                        <!-- Category Widget -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-display font-bold text-base text-slate-900 mb-4 flex items-center gap-2">
+                                <i data-lucide="folder-kanban" class="w-5 h-5 text-blue-600"></i> Kategori Populer
+                            </h3>
+                            <div id="sidebar-categories" class="space-y-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Tag Cloud Widget -->
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <h3 class="font-display font-bold text-base text-slate-900 mb-4 flex items-center gap-2">
+                                <i data-lucide="tags" class="w-5 h-5 text-teal-600"></i> Tag Populer
+                            </h3>
+                            <div id="sidebar-tags" class="flex flex-wrap gap-2">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 2: MATERI BELAJAR ================= -->
+        <section id="view-materi" class="view-section hidden fade-in">
+            <div class="bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-3">Ringkasan Terstruktur</span>
+                        <h1 class="font-display font-extrabold text-3xl text-slate-900 mb-2">Materi Belajar SMP</h1>
+                        <p class="text-slate-600 text-sm sm:text-base">Pilih mata pelajaran atau cari topik yang ingin kamu pelajari. Setiap materi dilengkapi contoh sederhana dan tautan video pendukung.</p>
+                    </div>
+
+                    <!-- Search & Category Filter Bar -->
+                    <div class="mt-6 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+                        <div class="flex flex-wrap gap-2" id="materi-category-filters">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div class="relative w-full md:w-72">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="materi-search-input" oninput="renderMateriList()" placeholder="Cari topik materi..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div id="materi-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div id="materi-empty" class="hidden text-center py-16">
+                    <i data-lucide="search-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                    <p class="text-slate-500 font-medium">Tidak ada materi yang cocok dengan pencarianmu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 3: ARTIKEL & TIPS BELAJAR ================= -->
+        <section id="view-artikel" class="view-section hidden fade-in">
+            <div class="bg-white border-b border-slate-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <div class="max-w-2xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-semibold mb-3">Motivasi & Strategi</span>
+                        <h1 class="font-display font-extrabold text-3xl text-slate-900 mb-2">Artikel & Tips Belajar</h1>
+                        <p class="text-slate-600 text-sm sm:text-base">Temukan cara belajar efektif, manajemen waktu yang santai tapi produktif, serta persiapan menghadapi ujian tanpa stres.</p>
+                    </div>
+
+                    <!-- Category & Tag Filters -->
+                    <div class="mt-6 space-y-4">
+                        <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
+                            <div class="flex flex-wrap gap-2" id="artikel-category-filters">
+                                <!-- Rendered by JS -->
+                            </div>
+                            <div class="relative w-full md:w-72">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="artikel-search-input" oninput="renderArtikelList()" placeholder="Cari artikel tips belajar..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                            <span class="text-xs font-semibold text-slate-500 mr-1">Filter Tag:</span>
+                            <div id="artikel-tag-filters" class="flex flex-wrap gap-1.5">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div id="artikel-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div id="artikel-empty" class="hidden text-center py-16">
+                    <i data-lucide="search-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                    <p class="text-slate-500 font-medium">Tidak ada artikel yang cocok dengan filter tersebut.</p>
+                    <button onclick="resetArtikelFilters()" class="mt-3 px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg">Reset Filter</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 4: LATIHAN SOAL ================= -->
+        <section id="view-latihan" class="view-section hidden fade-in">
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-100">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-800 text-xs font-semibold mb-3">Gratis Unduh PDF</span>
+                    <h1 class="font-display font-extrabold text-3xl text-slate-900 mb-2">Bank Latihan Soal & Pembahasan</h1>
+                    <p class="text-slate-600 text-sm sm:text-base max-w-2xl">Uji pemahamanmu setelah membaca materi. Setiap paket soal dilengkapi kunci jawaban dan langkah pembahasan yang mudah diikuti.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div id="latihan-grid" class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 5: PROFIL / TENTANG KAMI ================= -->
+        <section id="view-profil" class="view-section hidden fade-in">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <!-- Profile Header Card -->
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                    <div class="h-32 sm:h-40 bg-gradient-to-r from-blue-600 via-blue-700 to-teal-500 relative"></div>
+                    <div class="px-6 sm:px-10 pb-8">
+                        <div class="flex flex-col sm:flex-row sm:items-end gap-5 -mt-14 mb-6">
+                            <div class="w-28 h-28 rounded-2xl bg-white p-1.5 shadow-lg shrink-0">
+                                <div class="w-full h-full rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white font-display font-extrabold text-3xl">
+                                    MVS
+                                </div>
+                            </div>
+                            <div class="pb-1">
+                                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">Muhammad Vito Saputra</h1>
+                                <p class="text-blue-600 font-semibold text-sm">Pengelola & Pengembang RuangBelajarSMP</p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 mb-6">
+                            <div>
+                                <span class="text-xs text-slate-500 block">Nama Lengkap</span>
+                                <span class="font-bold text-slate-900 text-sm">Muhammad Vito Saputra</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block">NIM</span>
+                                <span class="font-bold text-slate-900 text-sm">2511102443155</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block">Program Studi / Kelas</span>
+                                <span class="font-bold text-slate-900 text-sm">Teknik Sipil / R1</span>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Halo! Saya Muhammad Vito Saputra, mahasiswa Program Studi Teknik Sipil kelas R1. <strong>RuangBelajarSMP</strong> dibangun sebagai wujud kontribusi untuk menyediakan wadah belajar mandiri secara online yang bersih, cerah, dan mudah diakses bagi pelajar SMP kelas VII hingga IX (usia 12–15 tahun).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visi & Misi -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-3">Visi</h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Menjadi portal edukasi mandiri pilihan utama pelajar SMP di Indonesia yang menyajikan materi berkualitas, mudah dipahami, serta dapat diakses secara gratis kapan saja dan di mana saja.
+                        </p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center mb-4">
+                            <i data-lucide="list-checks" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-3">Misi</h2>
+                        <ul class="space-y-2 text-slate-600 text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-500 mt-0.5 shrink-0"></i> Menyusun ringkasan materi terstruktur dengan bahasa sederhana.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-500 mt-0.5 shrink-0"></i> Menyediakan latihan soal & pembahasan dalam format PDF gratis.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-500 mt-0.5 shrink-0"></i> Menghadirkan tampilan yang nyaman dibuka lewat ponsel maupun komputer.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Manfaat bagi Pengguna -->
+                <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+                    <h2 class="font-display font-bold text-xl text-slate-900 mb-5 text-center">Manfaat RuangBelajarSMP</h2>
+                    <div class="grid sm:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Bagi Pelajar SMP</h3>
+                            <p class="text-xs text-slate-600">Belajar mandiri lebih cepat dengan ringkasan padat dan contoh sehari-hari.</p>
+                        </div>
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Bagi Guru</h3>
+                            <p class="text-xs text-slate-600">Referensi tambahan bahan ajar dan bank latihan soal siap pakai.</p>
+                        </div>
+                        <div>
+                            <div class="w-12 h-12 rounded-full bg-teal-100 text-teal-600 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Bagi Orang Tua</h3>
+                            <p class="text-xs text-slate-600">Mudah mendampingi anak belajar di rumah dengan materi yang terarah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= VIEW 6: KONTAK ================= -->
+        <section id="view-kontak" class="view-section hidden fade-in">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold mb-3">Hubungi Kami</span>
+                    <h1 class="font-display font-extrabold text-3xl text-slate-900 mb-2">Ada Pertanyaan atau Saran?</h1>
+                    <p class="text-slate-600 text-sm sm:text-base">Jangan ragu untuk menghubungi pengelola RuangBelajarSMP. Kami senang menerima masukan, pertanyaan materi, maupun usulan soal baru.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <h2 class="font-display font-bold text-xl text-slate-900 mb-5">Kirim Pesan Langsung</h2>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="contact-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Email</label>
+                                    <input type="email" id="contact-email" required placeholder="budi@email.com" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subjek Pesan</label>
+                                <input type="text" id="contact-subject" required placeholder="Tanya materi / Request soal / Saran" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Isi Pesan</label>
+                                <textarea id="contact-message" rows="4" required placeholder="Tuliskan pertanyaan atau saranmu di sini..." class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info & WhatsApp -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Highlight WhatsApp Card -->
+                        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-3xl shadow-md">
+                            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl mb-1">Chat Cepat via WhatsApp</h3>
+                            <p class="text-emerald-100 text-sm mb-5">Butuh respon lebih cepat untuk bertanya seputar materi atau latihan soal? Hubungi langsung lewat WhatsApp.</p>
+                            <a href="https://wa.me/6281234567890?text=Halo%20RuangBelajarSMP,%20saya%20ingin%20bertanya%20tentang%20materi%20belajar." target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-white text-emerald-700 hover:bg-emerald-50 font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i> Hubungi WhatsApp Sekarang
+                            </a>
+                        </div>
+
+                        <!-- Other Info -->
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 block">Email Pengelola</span>
+                                    <span class="font-semibold text-slate-900 text-sm">ruangbelajarsmp@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 block">Pengelola</span>
+                                    <span class="font-semibold text-slate-900 text-sm">Muhammad Vito Saputra</span>
+                                    <span class="text-xs text-slate-500 block">NIM: 2511102443155 • Teknik Sipil / R1</span>
+                                </div>
+                            </div>
+                            <div class="pt-4 border-t border-slate-100">
+                                <span class="text-xs font-semibold text-slate-500 block mb-3">Media Sosial Kami</span>
+                                <div class="flex gap-3">
+                                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 bg-pink-50 hover:bg-pink-100 text-pink-600 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                        <i data-lucide="instagram" class="w-4 h-4"></i> Instagram
+                                    </a>
+                                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                        <i data-lucide="youtube" class="w-4 h-4"></i> YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center text-white">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-lg text-white">RuangBelajar<span class="text-blue-400">SMP</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Portal edukasi mandiri gratis untuk pelajar SMP kelas VII–IX. Menyajikan ringkasan materi, tips belajar, dan latihan soal beserta pembahasan.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="switchTab('home')" class="hover:text-blue-400 transition-colors">Beranda</button></li>
+                        <li><button onclick="switchTab('materi')" class="hover:text-blue-400 transition-colors">Materi Belajar</button></li>
+                        <li><button onclick="switchTab('artikel')" class="hover:text-blue-400 transition-colors">Artikel & Tips Belajar</button></li>
+                        <li><button onclick="switchTab('latihan')" class="hover:text-blue-400 transition-colors">Latihan Soal</button></li>
+                        <li><button onclick="switchTab('profil')" class="hover:text-blue-400 transition-colors">Profil / Tentang Kami</button></li>
+                        <li><button onclick="switchTab('kontak')" class="hover:text-blue-400 transition-colors">Kontak</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kategori & Tag -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-4">Mata Pelajaran</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="openMateriWithCategory('Matematika')" class="hover:text-blue-400 transition-colors">Matematika</button></li>
+                        <li><button onclick="openMateriWithCategory('Bahasa Indonesia')" class="hover:text-blue-400 transition-colors">Bahasa Indonesia</button></li>
+                        <li><button onclick="openMateriWithCategory('Bahasa Inggris')" class="hover:text-blue-400 transition-colors">Bahasa Inggris</button></li>
+                        <li><button onclick="openMateriWithCategory('IPA')" class="hover:text-blue-400 transition-colors">Ilmu Pengetahuan Alam (IPA)</button></li>
+                    </ul>
+                </div>
+
+                <!-- Identitas Pengelola -->
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm mb-4">Identitas Pengelola</h4>
+                    <div class="bg-slate-800/70 p-4 rounded-xl border border-slate-700/60 space-y-1.5 text-xs">
+                        <p class="font-bold text-white">Muhammad Vito Saputra</p>
+                        <p class="text-slate-400">NIM: <span class="text-slate-200 font-medium">2511102443155</span></p>
+                        <p class="text-slate-400">Prodi: <span class="text-slate-200 font-medium">Teknik Sipil / R1</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; 2026 RuangBelajarSMP – Portal Edukasi Materi Pelajaran dan Tips Belajar. Dibuat oleh Muhammad Vito Saputra.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6281234567890?text=Halo%20RuangBelajarSMP,%20saya%20mau%20bertanya." target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-transform hover:scale-110"
+       title="Chat WhatsApp RuangBelajarSMP">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- ==================== MODAL: BACA MATERI / ARTIKEL ==================== -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl fade-in">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                    <span id="modal-meta" class="text-xs text-slate-500"></span>
+                </div>
+                <button onclick="closePostModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <h2 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight"></h2>
+                <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                <div id="modal-content" class="text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button onclick="closePostModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PREVIEW LATIHAN SOAL & PEMBAHASAN ==================== -->
+    <div id="latihan-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl fade-in">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-amber-50">
+                <div>
+                    <h3 id="latihan-modal-title" class="font-display font-bold text-lg text-slate-900"></h3>
+                    <p id="latihan-modal-sub" class="text-xs text-slate-600"></p>
+                </div>
+                <button onclick="closeLatihanModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-amber-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="latihan-modal-body" class="p-6 overflow-y-auto space-y-5 text-sm">
+                <!-- Questions rendered by JS -->
+            </div>
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-between items-center gap-3">
+                <span class="text-xs text-slate-500">Format PDF siap cetak</span>
+                <div class="flex gap-2">
+                    <button onclick="closeLatihanModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-200 rounded-xl text-sm font-semibold">Tutup</button>
+                    <button id="latihan-modal-dl-btn" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Unduh PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 fade-in">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-message" class="text-sm font-medium"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        // ==================== DATA POST (MATERI & ARTIKEL) ====================
+        const POSTS_DATA = [
+            // --- MATERI BELAJAR ---
+            {
+                id: 1,
+                type: 'materi',
+                category: 'Matematika',
+                kelas: 'Kelas VII',
+                readTime: '6 menit baca',
+                title: 'Mengenal Bentuk Aljabar & Operasi Hitungnya dengan Mudah',
+                excerpt: 'Pelajari pengertian variabel, koefisien, konstanta, serta cara menjumlahkan dan mengurangkan suku sejenis dengan contoh sehari-hari.',
+                tags: ['#SMP', '#Matematika', '#BelajarCepat'],
+                color: 'blue',
+                icon: 'calculator',
+                content: `
+                    <p>Aljabar adalah cabang matematika yang menggunakan simbol (huruf) untuk mewakili bilangan yang belum diketahui nilainya. Bayangkan kamu membeli 3 buku tulis dan 2 pensil. Jika harga 1 buku kita simbolkan <strong>x</strong> dan harga 1 pensil <strong>y</strong>, maka bentuk aljabarnya adalah <strong>3x + 2y</strong>.</p>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <h4 class="font-bold text-blue-900 mb-2">Istilah Penting dalam Aljabar:</h4>
+                        <ul class="list-disc pl-5 space-y-1 text-blue-900 text-sm">
+                            <li><strong>Variabel:</strong> Huruf yang mewakili nilai (contoh: x, y, a).</li>
+                            <li><strong>Koefisien:</strong> Angka di depan variabel (pada 3x, koefisiennya 3).</li>
+                            <li><strong>Konstanta:</strong> Angka tetap tanpa variabel (contoh: 5 pada 3x + 5).</li>
+                        </ul>
+                    </div>
+                    <h4 class="font-bold text-slate-900">Contoh Soal Sederhana:</h4>
+                    <p>Sederhanakan bentuk: <strong>4x + 3y + 2x - y</strong><br>
+                    <em>Penyelesaian:</em> Kelompokkan suku yang sejenis → (4x + 2x) + (3y - y) = <strong>6x + 2y</strong>.</p>
+                    <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">🎥 Rekomendasi Video: Cari "Aljabar Dasar SMP Kelas 7" di kanal YouTube edukasi terpercaya untuk simulasi visual.</p>
+                `
+            },
+            {
+                id: 2,
+                type: 'materi',
+                category: 'IPA',
+                kelas: 'Kelas VIII',
+                readTime: '7 menit baca',
+                title: 'Proses Fotosintesis pada Tumbuhan & Faktor yang Mempengaruhinya',
+                excerpt: 'Bagaimana tumbuhan membuat makanannya sendiri? Simak reaksi kimia sederhana fotosintesis serta peran klorofil dan cahaya matahari.',
+                tags: ['#SMP', '#IPA', '#CatatanRapi'],
+                color: 'teal',
+                icon: 'microscope',
+                content: `
+                    <p>Fotosintesis adalah proses pembuatan makanan (glukosa) oleh tumbuhan hijau dengan bantuan energi cahaya matahari. Proses ini terjadi terutama di organ <strong>daun</strong>, tepatnya pada bagian kloroplas yang mengandung klorofil (zat hijau daun).</p>
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-100 text-center font-semibold text-teal-900">
+                        6CO₂ (Karbon Dioksida) + 6H₂O (Air) + Cahaya → C₆H₁₂O₆ (Glukosa) + 6O₂ (Oksigen)
+                    </div>
+                    <h4 class="font-bold text-slate-900">Faktor yang Mempengaruhi Fotosintesis:</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li>Intensitas cahaya matahari.</li>
+                        <li>Ketersediaan air (H₂O) yang diserap oleh akar.</li>
+                        <li>Kadar karbon dioksida (CO₂) di udara.</li>
+                        <li>Suhu lingkungan dan jumlah klorofil pada daun.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                type: 'materi',
+                category: 'Bahasa Indonesia',
+                kelas: 'Kelas VII',
+                readTime: '5 menit baca',
+                title: 'Teks Deskripsi: Pengertian, Struktur, dan Ciri Kebahasaan',
+                excerpt: 'Panduan lengkap menulis teks deskripsi agar pembaca seolah-olah dapat melihat, mendengar, dan merasakan objek yang dijelaskan.',
+                tags: ['#SMP', '#Bahasa', '#CatatanRapi'],
+                color: 'rose',
+                icon: 'book-a',
+                content: `
+                    <p>Teks deskripsi adalah teks yang menggambarkan suatu objek, tempat, atau peristiwa secara jelas dan terperinci sehingga pembaca seolah-olah dapat merasakan langsung apa yang sedang diungkapkan penulis.</p>
+                    <div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+                        <h4 class="font-bold text-rose-900 mb-2">Struktur Teks Deskripsi:</h4>
+                        <ol class="list-decimal pl-5 space-y-1 text-sm text-rose-900">
+                            <li><strong>Identifikasi:</strong> Bagian awal yang mengenalkan nama objek, lokasi, dan gambaran umum.</li>
+                            <li><strong>Deskripsi Bagian:</strong> Perincian bagian-bagian objek secara mendetail menggunakan pancaindra.</li>
+                            <li><strong>Simpulan / Kesan:</strong> Penutup berisi kesan umum penulis terhadap objek tersebut.</li>
+                        </ol>
+                    </div>
+                    <p><strong>Contoh Kalimat:</strong> <em>"Angin pantai bertiup lembut membawa aroma asin laut yang menenangkan."</em> (Melibatkan indra peraba dan penciuman).</p>
+                `
+            },
+            {
+                id: 4,
+                type: 'materi',
+                category: 'Bahasa Inggris',
+                kelas: 'Kelas VIII',
+                readTime: '6 menit baca',
+                title: 'Simple Present Tense: Rumus, Penggunaan & Contoh Kalimat',
+                excerpt: 'Pahami tense paling dasar dalam Bahasa Inggris untuk menceritakan kebiasaan sehari-hari dan fakta umum dengan benar.',
+                tags: ['#SMP', '#Bahasa', '#BelajarCepat'],
+                color: 'amber',
+                icon: 'globe',
+                content: `
+                    <p><strong>Simple Present Tense</strong> digunakan untuk menyatakan kebiasaan sehari-hari (daily routines), fakta umum (general truth), atau jadwal yang tetap.</p>
+                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-100 text-sm">
+                        <p class="font-bold text-amber-900 mb-2">Rumus Dasar:</p>
+                        <ul class="space-y-1 text-amber-900">
+                            <li><strong>(+) Positif:</strong> Subject + V1 (s/es) + Object</li>
+                            <li><strong>(-) Negatif:</strong> Subject + do/does + not + V1 + Object</li>
+                            <li><strong>(?) Tanya:</strong> Do/Does + Subject + V1 + Object?</li>
+                        </ul>
+                    </div>
+                    <p><strong>Contoh Kalimat:</strong><br>
+                    • <em>She <strong>reads</strong> a book every morning.</em> (Gunakan -s karena subjek She).<br>
+                    • <em>They <strong>do not play</strong> football on Monday.</em></p>
+                `
+            },
+            {
+                id: 5,
+                type: 'materi',
+                category: 'Matematika',
+                kelas: 'Kelas VIII',
+                readTime: '8 menit baca',
+                title: 'Teorema Pythagoras: Menghitung Sisi Miring Segitiga Siku-Siku',
+                excerpt: 'Rumus praktis c² = a² + b² beserta trik mengingat Triple Pythagoras agar cepat mengerjakan soal ujian.',
+                tags: ['#SMP', '#Matematika', '#Ujian'],
+                color: 'blue',
+                icon: 'triangle',
+                content: `
+                    <p>Teorema Pythagoras hanya berlaku pada <strong>segitiga siku-siku</strong>. Bunyinya: kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang dua sisi siku-sikunya.</p>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center font-bold text-lg text-blue-900">
+                        c² = a² + b²
+                    </div>
+                    <p><strong>Contoh Triple Pythagoras yang wajib dihafal:</strong> (3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17).</p>
+                `
+            },
+            {
+                id: 6,
+                type: 'materi',
+                category: 'IPA',
+                kelas: 'Kelas IX',
+                readTime: '6 menit baca',
+                title: 'Listrik Dinamis & Hukum Ohm (V = I × R) yang Sering Keluar di Ujian',
+                excerpt: 'Memahami hubungan antara tegangan listrik (V), kuat arus (I), dan hambatan (R) pada rangkaian seri maupun paralel.',
+                tags: ['#SMP', '#IPA', '#Ujian'],
+                color: 'teal',
+                icon: 'zap',
+                content: `
+                    <p>Hukum Ohm menjelaskan hubungan sebanding antara tegangan listrik dan kuat arus pada suatu penghantar jika suhunya tetap.</p>
+                    <div class="bg-teal-50 p-4 rounded-xl border border-teal-100 text-center font-bold text-lg text-teal-900">
+                        V = I × R
+                    </div>
+                    <p class="text-sm">Keterangan: <strong>V</strong> = Tegangan (Volt), <strong>I</strong> = Kuat Arus (Ampere), <strong>R</strong> = Hambatan (Ohm / Ω).</p>
+                `
+            },
+
+            // --- ARTIKEL & TIPS BELAJAR ---
+            {
+                id: 7,
+                type: 'artikel',
+                category: 'Tips Belajar',
+                kelas: 'Semua Kelas',
+                readTime: '4 menit baca',
+                title: 'Teknik Pomodoro: Cara Belajar 25 Menit yang Bikin Fokus Maksimal',
+                excerpt: 'Sering mengantuk atau terdistraksi ponsel saat belajar? Coba metode belajar singkat diselingi istirahat teratur ini.',
+                tags: ['#SMP', '#Fokus', '#BelajarCepat'],
+                color: 'indigo',
+                icon: 'clock',
+                content: `
+                    <p>Teknik Pomodoro sangat cocok untuk pelajar SMP yang sering merasa bosan jika harus belajar berjam-jam tanpa henti. Caranya sangat sederhana:</p>
+                    <ol class="list-decimal pl-5 space-y-2 text-sm">
+                        <li>Pilih satu materi yang ingin dipelajari.</li>
+                        <li>Atur timer selama <strong>25 menit</strong> dan fokus belajar tanpa menyentuh HP.</li>
+                        <li>Setelah timer berbunyi, istirahat selama <strong>5 menit</strong> (minum air, peregangan).</li>
+                        <li>Ulangi siklus ini 4 kali, lalu ambil istirahat panjang 15–20 menit.</li>
+                    </ol>
+                `
+            },
+            {
+                id: 8,
+                type: 'artikel',
+                category: 'Manajemen Waktu',
+                kelas: 'Semua Kelas',
+                readTime: '5 menit baca',
+                title: 'Cara Membuat Jadwal Belajar Harian yang Realistis & Tetap Bisa Main',
+                excerpt: 'Belajar tidak harus menyita semua waktu luangmu. Simak tips membagi waktu antara sekolah, istirahat, hobi, dan belajar.',
+                tags: ['#SMP', '#Fokus', '#CatatanRapi'],
+                color: 'teal',
+                icon: 'calendar-check',
+                content: `
+                    <p>Kunci manajemen waktu yang baik bukanlah belajar sebanyak-banyaknya, melainkan <strong>konsistensi</strong>. Luangkan waktu minimal 45–60 menit setiap sore atau malam hari untuk mengulang materi sekolah hari itu.</p>
+                    <p>Gunakan aturan sederhana: selesaikan tugas yang paling sulit terlebih dahulu saat otak masih segar, baru lanjutkan ke mata pelajaran yang paling kamu sukai.</p>
+                `
+            },
+            {
+                id: 9,
+                type: 'artikel',
+                category: 'Persiapan Ujian',
+                kelas: 'Semua Kelas',
+                readTime: '6 menit baca',
+                title: '5 Strategi Jitu Menghadapi Ujian Semester Tanpa Sistem Kebut Semalam',
+                excerpt: 'Persiapkan ujian dari jauh hari dengan rangkuman mind mapping dan latihan soal rutin agar nilai meningkat drastis.',
+                tags: ['#SMP', '#Ujian', '#BelajarCepat'],
+                color: 'amber',
+                icon: 'award',
+                content: `
+                    <p>Sistem Kebut Semalam (SKS) sering membuat tubuh lelah dan materi cepat lupa saat ujian berlangsung. Lakukan 5 langkah ini mulai H-7 ujian:</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                        <li>Kumpulkan catatan dan buat ringkasan 1 halaman per bab.</li>
+                        <li>Latihan mengerjakan soal dari tahun sebelumnya.</li>
+                        <li>Tidur cukup minimal 7–8 jam malam sebelum ujian.</li>
+                        <li>Sarapan sebelum berangkat agar konsentrasi tetap terjaga.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 10,
+                type: 'artikel',
+                category: 'Motivasi',
+                kelas: 'Semua Kelas',
+                readTime: '3 menit baca',
+                title: 'Merasa Kurang Pintar di Matematika? Ubah Mindset Kamu Sekarang!',
+                excerpt: 'Tidak ada siswa yang benar-benar tidak bisa matematika. Semua hanya soal kebiasaan berlatih dan memahami konsep dasarnya.',
+                tags: ['#SMP', '#Matematika', '#Fokus'],
+                color: 'rose',
+                icon: 'sparkles',
+                content: `
+                    <p>Banyak pelajar SMP menganggap dirinya "tidak berbakat" di pelajaran tertentu seperti Matematika atau IPA. Padahal, kemampuan otak bisa terus berkembang jika dilatih (<em>Growth Mindset</em>).</p>
+                    <p>Mulailah dari soal yang paling mudah, rayakan kemajuan kecilmu setiap hari, dan jangan pernah malu bertanya kepada guru atau teman saat belum paham.</p>
+                `
+            }
+        ];
+
+        // ==================== DATA LATIHAN SOAL (PDF) ====================
+        const LATIHAN_DATA = [
+            {
+                id: 'l1',
+                subject: 'Matematika',
+                kelas: 'Kelas VII',
+                title: 'Paket Latihan Soal Aljabar & Persamaan Linear',
+                total: '15 Soal + Pembahasan',
+                size: '1.2 MB PDF',
+                color: 'blue',
+                questions: [
+                    { q: '1. Hasil dari (3x + 5) + (2x - 3) adalah...', a: '5x + 2', explain: 'Jumlahkan suku sejenis: (3x + 2x) + (5 - 3) = 5x + 2.' },
+                    { q: '2. Jika 2x - 4 = 10, maka nilai x adalah...', a: 'x = 7', explain: '2x = 10 + 4 → 2x = 14 → x = 14 / 2 = 7.' }
+                ]
+            },
+            {
+                id: 'l2',
+                subject: 'IPA',
+                kelas: 'Kelas VIII',
+                title: 'Bank Soal Sistem Pencernaan & Fotosintesis',
+                total: '20 Soal + Kunci Jawaban',
+                size: '1.5 MB PDF',
+                color: 'teal',
+                questions: [
+                    { q: '1. Organ tumbuhan tempat utama terjadinya fotosintesis adalah...', a: 'Daun (Kloroplas)', explain: 'Daun memiliki jaringan mesofil yang kaya akan klorofil untuk menyerap cahaya.' },
+                    { q: '2. Gas yang dihasilkan dari proses fotosintesis adalah...', a: 'Oksigen (O₂)', explain: 'Fotosintesis menghasilkan glukosa sebagai cadangan makanan dan melepaskan O₂.' }
+                ]
+            },
+            {
+                id: 'l3',
+                subject: 'Bahasa Indonesia',
+                kelas: 'Kelas VII',
+                title: 'Latihan Soal Teks Deskripsi & Teks Narasi',
+                total: '15 Soal + Pembahasan',
+                size: '980 KB PDF',
+                color: 'rose',
+                questions: [
+                    { q: '1. Bagian teks deskripsi yang berisi gambaran umum nama objek disebut...', a: 'Identifikasi', explain: 'Identifikasi mengenalkan objek, lokasi, dan gambaran umum di awal paragraf.' },
+                    { q: '2. Kalimat yang melibatkan pancaindra disebut kalimat...', a: 'Cerapan pancaindra', explain: 'Teks deskripsi menggunakan kalimat seolah pembaca melihat, mendengar, atau merasakan.' }
+                ]
+            },
+            {
+                id: 'l4',
+                subject: 'Bahasa Inggris',
+                kelas: 'Kelas VIII',
+                title: 'Exercise Pack: Simple Present Tense & Reading',
+                total: '20 Soal + Kunci Jawaban',
+                size: '1.1 MB PDF',
+                color: 'amber',
+                questions: [
+                    { q: '1. Rina ____ (go) to school by bicycle every morning.', a: 'goes', explain: 'Subjek orang ketiga tunggal (Rina / She) menambahkan akhiran -es pada kata kerja go.' },
+                    { q: '2. They ____ (not / like) spicy food.', a: 'do not like / don\'t like', explain: 'Subjek jamak (They) menggunakan kata bantu "do not".' }
+                ]
+            }
+        ];
+
+        // State Filter
+        let currentMateriCategory = 'Semua';
+        let currentArtikelCategory = 'Semua';
+        let currentArtikelTag = 'Semua';
+
+        const colorMap = {
+            blue: { bg: 'bg-blue-100', text: 'text-blue-700', border: 'border-blue-200', badge: 'bg-blue-600 text-white' },
+            teal: { bg: 'bg-teal-100', text: 'text-teal-700', border: 'border-teal-200', badge: 'bg-teal-600 text-white' },
+            rose: { bg: 'bg-rose-100', text: 'text-rose-700', border: 'border-rose-200', badge: 'bg-rose-600 text-white' },
+            amber: { bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200', badge: 'bg-amber-500 text-white' },
+            indigo: { bg: 'bg-indigo-100', text: 'text-indigo-700', border: 'border-indigo-200', badge: 'bg-indigo-600 text-white' }
+        };
+
+        // ==================== NAVIGATION LOGIC ====================
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('fade-in');
+                void target.offsetWidth; // trigger reflow
+                target.classList.add('fade-in');
+            }
+
+            // Update desktop nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('tab-active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.classList.toggle('tab-active', btn.dataset.tab === tabName);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function focusGlobalSearch() {
+            switchTab('home');
+            setTimeout(() => {
+                const input = document.getElementById('global-search-input');
+                if (input) input.focus();
+            }, 250);
+        }
+
+        function handleGlobalSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('global-search-input').value.trim();
+            if (!q) return;
+            document.getElementById('materi-search-input').value = q;
+            currentMateriCategory = 'Semua';
+            switchTab('materi');
+            renderMateriCategoryButtons();
+            renderMateriList();
+            showToast(`Menampilkan hasil pencarian untuk "${q}"`);
+        }
+
+        function openMateriWithCategory(cat) {
+            currentMateriCategory = cat;
+            document.getElementById('materi-search-input').value = '';
+            switchTab('materi');
+            renderMateriCategoryButtons();
+            renderMateriList();
+        }
+
+        function openArtikelWithTag(tag) {
+            currentArtikelTag = tag;
+            currentArtikelCategory = 'Semua';
+            document.getElementById('artikel-search-input').value = '';
+            switchTab('artikel');
+            renderArtikelFilters();
+            renderArtikelList();
+        }
+
+        // ==================== CARD RENDERER ====================
+        function createPostCard(post) {
+            const c = colorMap[post.color] || colorMap.blue;
+            return `
+                <article onclick="openPostModal(${post.id})" class="card-hover cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm">
+                    <div class="p-5">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${c.bg} ${c.text}">${post.category}</span>
+                            <span class="text-[11px] text-slate-400 font-medium flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i> ${post.readTime}
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-slate-900 text-base leading-snug mb-2 line-clamp-2 hover:text-blue-600 transition-colors">
+                            ${post.title}
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                            ${post.excerpt}
+                        </p>
+                    </div>
+                    <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1">
+                            ${post.tags.slice(0, 2).map(t => `<span class="text-[10px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${t}</span>`).join('')}
+                        </div>
+                        <span class="text-xs font-bold text-blue-600 flex items-center gap-1 shrink-0">
+                            Baca <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `;
+        }
+
+        // ==================== RENDER HOME ====================
+        function renderHome() {
+            const latestContainer = document.getElementById('home-latest-posts');
+            const latestPosts = POSTS_DATA.slice(0, 6);
+            latestContainer.innerHTML = latestPosts.map(createPostCard).join('');
+
+            // Sidebar Categories
+            const cats = ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPA', 'Tips Belajar', 'Manajemen Waktu'];
+            document.getElementById('sidebar-categories').innerHTML = cats.map(cat => {
+                const count = POSTS_DATA.filter(p => p.category === cat).length;
+                const isMateri = ['Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPA'].includes(cat);
+                return `
+                    <button onclick="${isMateri ? `openMateriWithCategory('${cat}')` : `currentArtikelCategory='${cat}'; switchTab('artikel'); renderArtikelFilters(); renderArtikelList();`}"
+                        class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <span class="font-medium">${cat}</span>
+                        <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Sidebar Tags
+            const allTags = ['#SMP', '#BelajarCepat', '#Ujian', '#Fokus', '#CatatanRapi', '#Matematika', '#IPA', '#Bahasa'];
+            document.getElementById('sidebar-tags').innerHTML = allTags.map(tag => `
+                <button onclick="openArtikelWithTag('${tag}')" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 hover:bg-teal-600 hover:text-white text-slate-600 transition-colors">
+                    ${tag}
+                </button>
+            `).join('');
+        }
+
+        // ==================== RENDER MATERI ====================
+        function renderMateriCategoryButtons() {
+            const cats = ['Semua', 'Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPA'];
+            document.getElementById('materi-category-filters').innerHTML = cats.map(cat => {
+                const active = currentMateriCategory === cat;
+                return `
+                    <button onclick="currentMateriCategory='${cat}'; renderMateriCategoryButtons(); renderMateriList();"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition-colors ${active ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMateriList() {
+            const query = document.getElementById('materi-search-input').value.toLowerCase().trim();
+            const filtered = POSTS_DATA.filter(p => {
+                if (p.type !== 'materi' && query === '') return false;
+                const matchCat = currentMateriCategory === 'Semua' || p.category === currentMateriCategory;
+                const matchQuery = !query || p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query) || p.category.toLowerCase().includes(query) || p.tags.some(t => t.toLowerCase().includes(query));
+                return matchCat && matchQuery;
+            });
+
+            const grid = document.getElementById('materi-grid');
+            const empty = document.getElementById('materi-empty');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createPostCard).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== RENDER ARTIKEL ====================
+        function renderArtikelFilters() {
+            const cats = ['Semua', 'Tips Belajar', 'Manajemen Waktu', 'Persiapan Ujian', 'Motivasi'];
+            document.getElementById('artikel-category-filters').innerHTML = cats.map(cat => {
+                const active = currentArtikelCategory === cat;
+                return `
+                    <button onclick="currentArtikelCategory='${cat}'; renderArtikelFilters(); renderArtikelList();"
+                        class="px-4 py-2 rounded-xl text-xs font-bold transition-colors ${active ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            const tags = ['Semua', '#SMP', '#BelajarCepat', '#Ujian', '#Fokus', '#CatatanRapi', '#Matematika', '#IPA', '#Bahasa'];
+            document.getElementById('artikel-tag-filters').innerHTML = tags.map(tag => {
+                const active = currentArtikelTag === tag;
+                return `
+                    <button onclick="currentArtikelTag='${tag}'; renderArtikelFilters(); renderArtikelList();"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${active ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                        ${tag}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderArtikelList() {
+            const query = document.getElementById('artikel-search-input').value.toLowerCase().trim();
+            const filtered = POSTS_DATA.filter(p => {
+                const matchType = currentArtikelTag === 'Semua' ? p.type === 'artikel' : true;
+                const matchCat = currentArtikelCategory === 'Semua' || p.category === currentArtikelCategory;
+                const matchTag = currentArtikelTag === 'Semua' || p.tags.includes(currentArtikelTag);
+                const matchQuery = !query || p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query);
+                return matchType && matchCat && matchTag && matchQuery;
+            });
+
+            const grid = document.getElementById('artikel-grid');
+            const empty = document.getElementById('artikel-empty');
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createPostCard).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function resetArtikelFilters() {
+            currentArtikelCategory = 'Semua';
+            currentArtikelTag = 'Semua';
+            document.getElementById('artikel-search-input').value = '';
+            renderArtikelFilters();
+            renderArtikelList();
+        }
+
+        // ==================== RENDER LATIHAN SOAL ====================
+        function renderLatihan() {
+            const grid = document.getElementById('latihan-grid');
+            grid.innerHTML = LATIHAN_DATA.map(item => {
+                const c = colorMap[item.color] || colorMap.blue;
+                return `
+                    <div class="card-hover bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold ${c.bg} ${c.text}">${item.subject} • ${item.kelas}</span>
+                                <span class="text-xs font-semibold text-slate-500">${item.size}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 mb-1">${item.title}</h3>
+                            <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-4 h-4"></i> ${item.total}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-4 border-t border-slate-100">
+                            <button onclick="openLatihanModal('${item.id}')" class="flex-1 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="eye" class="w-4 h-4"></i> Preview Pembahasan
+                            </button>
+                            <button onclick="downloadPDFSimulation('${item.title}')" class="flex-1 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i> Unduh PDF
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openPostModal(id) {
+            const post = POSTS_DATA.find(p => p.id === id);
+            if (!post) return;
+            const c = colorMap[post.color] || colorMap.blue;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = post.category;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${c.bg} ${c.text}`;
+            document.getElementById('modal-meta').textContent = `${post.kelas} • ${post.readTime}`;
+            document.getElementById('modal-title').textContent = post.title;
+            document.getElementById('modal-tags').innerHTML = post.tags.map(t => `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">${t}</span>`).join('');
+            document.getElementById('modal-content').innerHTML = post.content;
+
+            const modal = document.getElementById('post-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closePostModal() {
+            const modal = document.getElementById('post-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLatihanModal(id) {
+            const item = LATIHAN_DATA.find(l => l.id === id);
+            if (!item) return;
+            document.getElementById('latihan-modal-title').textContent = item.title;
+            document.getElementById('latihan-modal-sub').textContent = `${item.subject} • ${item.kelas} • ${item.total}`;
+            document.getElementById('latihan-modal-body').innerHTML = item.questions.map(q => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <p class="font-semibold text-slate-900">${q.q}</p>
+                    <p class="text-emerald-700 font-bold text-xs">✅ Kunci Jawaban: ${q.a}</p>
+                    <p class="text-slate-600 text-xs"><strong>Pembahasan:</strong> ${q.explain}</p>
+                </div>
+            `).join('');
+            document.getElementById('latihan-modal-dl-btn').onclick = () => downloadPDFSimulation(item.title);
+
+            const modal = document.getElementById('latihan-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLatihanModal() {
+            const modal = document.getElementById('latihan-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadPDFSimulation(title) {
+            showToast(`Mengunduh "${title}.pdf" ...`);
+        }
+
+        // ==================== CONTACT FORM ====================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            showToast(`Terima kasih, ${name}! Pesanmu berhasil dikirim.`);
+            document.getElementById('contact-form').reset();
+        }
+
+        // ==================== TOAST NOTIFICATION ====================
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+            lucide.createIcons();
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('post-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'post-modal') closePostModal();
+        });
+        document.getElementById('latihan-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'latihan-modal') closeLatihanModal();
+        });
+
+        // ==================== INITIALIZATION ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHome();
+            renderMateriCategoryButtons();
+            renderMateriList();
+            renderArtikelFilters();
+            renderArtikelList();
+            renderLatihan();
+            switchTab('home');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
